@@ -1,0 +1,242 @@
+﻿Solution Folder Structure
+--------------------------
+Folder PATH listing for volume One Touch 
+Volume serial number is 36F6-DE17
+E:.
+|   appsettings.Development.json
+|   appsettings.json
+|   merged_solution_structure.txt
+|   Program.cs
+|   solution_structure.txt
+|   WebAPIProject.csproj
+|   WebAPIProject.sln
+|   
++---bin
+|   \---Debug
+|       \---net6.0
++---Controllers
+|       MusicController.cs
+|       
++---Helpers
+|       CommentGenerator.cs
+|       ICommentGenerator.cs
+|       IntentAnalyzer.cs
+|       
++---Models
+|   +---Guidelines
+|   |       album_functional.json
+|   |       album_navigational.json
+|   |       ambiguous.json
+|   |       artist_functional.json
+|   |       artist_navigational.json
+|   |       ClassificationGuidelines.cs
+|   |       Condition.cs
+|   |       curator.json
+|   |       genre_category.json
+|   |       GuidelineRoot.cs
+|   |       lyrics.json
+|   |       playlist_functional.json
+|   |       playlist_navigational.json
+|   |       radio.json
+|   |       RatingCriterion.cs
+|   |       RatingLevel.cs
+|   |       record_label.json
+|   |       song_functional.json
+|   |       song_navigational.json
+|   |       soundtrack_navigational.json
+|   |       video_navigational.json
+|   |       
+|   +---Music
+|   |       AlbumData.cs
+|   |       ArtistData.cs
+|   |       CityData.cs
+|   |       PlayCount.cs
+|   |       TrackData.cs
+|   |       
+|   +---Query
+|   |       QueryClassification.cs
+|   |       QueryType.cs
+|   |       UserIntent.cs
+|   |       
+|   \---Rating
+|           ContentData.cs
+|           PopularityData.cs
+|           RatingCategory.cs
+|           RatingContext.cs
+|           RatingCriteria.cs
+|           RatingRequest.cs
+|           RatingResponse.cs
+|           RatingResult.cs
+|           
++---obj
+|   |   project.assets.json
+|   |   project.nuget.cache
+|   |   WebAPIProject.csproj.nuget.dgspec.json
+|   |   WebAPIProject.csproj.nuget.g.props
+|   |   WebAPIProject.csproj.nuget.g.targets
+|   |   
+|   \---Debug
+|       \---net6.0
+|           |   .NETCoreApp,Version=v6.0.AssemblyAttributes.cs
+|           |   apphost.exe
+|           |   WebAPIProject.AssemblyInfo.cs
+|           |   WebAPIProject.AssemblyInfoInputs.cache
+|           |   WebAPIProject.assets.cache
+|           |   WebAPIProject.csproj.AssemblyReference.cache
+|           |   WebAPIProject.csproj.CoreCompileInputs.cache
+|           |   WebAPIProject.csproj.FileListAbsolute.txt
+|           |   WebAPIProject.GeneratedMSBuildEditorConfig.editorconfig
+|           |   WebAPIProject.GlobalUsings.g.cs
+|           |   WebAPIProject.MvcApplicationPartsAssemblyInfo.cache
+|           |   WebAPIProject.MvcApplicationPartsAssemblyInfo.cs
+|           |   
+|           +---ref
+|           +---refint
+|           \---staticwebassets
++---Properties
+|       launchSettings.json
+|       
+\---Services
+        GuidelinesService.cs
+        IGuidelinesService.cs
+        IRatingService.cs
+        ISpotifyService.cs
+        PopularityService.cs
+        QueryClassificationService.cs
+        RatingService.cs
+        RecencyService.cs
+        SpotifyService.cs
+        
+
+Dependency Project Structure
+-----------------------------
+    Folder PATH listing for volume One Touch 
+    Volume serial number is 36F6-DE17
+    E:.
+    |   .gitattributes
+    |   .gitignore
+    |   dependency_structure.txt
+    |   Program.cs
+    |   ProjectTree.txt
+    |   README.md
+    |   SpotifyPrivateAPI.csproj
+    |   SpotifyPrivateAPI.sln
+    |   
+    +---bin
+    |   \---Debug
+    |       \---net6.0
+    |               Newtonsoft.Json.dll
+    |               SpotifyAPI.Web.dll
+    |               SpotifyPrivateAPI.deps.json
+    |               SpotifyPrivateAPI.dll
+    |               SpotifyPrivateAPI.exe
+    |               SpotifyPrivateAPI.pdb
+    |               SpotifyPrivateAPI.runtimeconfig.json
+    |               
+    +---obj
+    |   |   project.assets.json
+    |   |   project.nuget.cache
+    |   |   SpotifyPrivateAPI.csproj.nuget.dgspec.json
+    |   |   SpotifyPrivateAPI.csproj.nuget.g.props
+    |   |   SpotifyPrivateAPI.csproj.nuget.g.targets
+    |   |   
+    |   \---Debug
+    |       \---net6.0
+    |           |   .NETCoreApp,Version=v6.0.AssemblyAttributes.cs
+    |           |   apphost.exe
+    |           |   SpotifyP.B42E0EE7.Up2Date
+    |           |   SpotifyPrivateAPI.AssemblyInfo.cs
+    |           |   SpotifyPrivateAPI.AssemblyInfoInputs.cache
+    |           |   SpotifyPrivateAPI.assets.cache
+    |           |   SpotifyPrivateAPI.csproj.AssemblyReference.cache
+    |           |   SpotifyPrivateAPI.csproj.CoreCompileInputs.cache
+    |           |   SpotifyPrivateAPI.csproj.FileListAbsolute.txt
+    |           |   SpotifyPrivateAPI.dll
+    |           |   SpotifyPrivateAPI.GeneratedMSBuildEditorConfig.editorconfig
+    |           |   SpotifyPrivateAPI.genruntimeconfig.cache
+    |           |   SpotifyPrivateAPI.GlobalUsings.g.cs
+    |           |   SpotifyPrivateAPI.pdb
+    |           |   
+    |           +---ref
+    |           |       SpotifyPrivateAPI.dll
+    |           |       
+    |           \---refint
+    |                   SpotifyPrivateAPI.dll
+    |                   
+    \---src
+            Album.cs
+            Artist.cs
+            Auth.cs
+            Playlist.cs
+            PlaylistContent.cs
+            SpotifyPrivateAPI.cs
+            Track.cs
+            User.cs
+            UserSearch.cs
+            
+    Folder PATH listing for volume One Touch 
+    Volume serial number is 36F6-DE17
+    E:.
+    |   .gitattributes
+    |   .gitignore
+    |   dependency_structure.txt
+    |   Program.cs
+    |   ProjectTree.txt
+    |   README.md
+    |   SpotifyPrivateAPI.csproj
+    |   SpotifyPrivateAPI.sln
+    |   SpotifyPrivateAPICode.txt
+    |   SpotifyPrivateAPI_Code.ps1
+    |   
+    +---bin
+    |   \---Debug
+    |       \---net6.0
+    |               Newtonsoft.Json.dll
+    |               SpotifyAPI.Web.dll
+    |               SpotifyPrivateAPI.deps.json
+    |               SpotifyPrivateAPI.dll
+    |               SpotifyPrivateAPI.exe
+    |               SpotifyPrivateAPI.pdb
+    |               SpotifyPrivateAPI.runtimeconfig.json
+    |               
+    +---obj
+    |   |   project.assets.json
+    |   |   project.nuget.cache
+    |   |   SpotifyPrivateAPI.csproj.nuget.dgspec.json
+    |   |   SpotifyPrivateAPI.csproj.nuget.g.props
+    |   |   SpotifyPrivateAPI.csproj.nuget.g.targets
+    |   |   
+    |   \---Debug
+    |       \---net6.0
+    |           |   .NETCoreApp,Version=v6.0.AssemblyAttributes.cs
+    |           |   apphost.exe
+    |           |   SpotifyP.B42E0EE7.Up2Date
+    |           |   SpotifyPrivateAPI.AssemblyInfo.cs
+    |           |   SpotifyPrivateAPI.AssemblyInfoInputs.cache
+    |           |   SpotifyPrivateAPI.assets.cache
+    |           |   SpotifyPrivateAPI.csproj.AssemblyReference.cache
+    |           |   SpotifyPrivateAPI.csproj.CoreCompileInputs.cache
+    |           |   SpotifyPrivateAPI.csproj.FileListAbsolute.txt
+    |           |   SpotifyPrivateAPI.dll
+    |           |   SpotifyPrivateAPI.GeneratedMSBuildEditorConfig.editorconfig
+    |           |   SpotifyPrivateAPI.genruntimeconfig.cache
+    |           |   SpotifyPrivateAPI.GlobalUsings.g.cs
+    |           |   SpotifyPrivateAPI.pdb
+    |           |   
+    |           +---ref
+    |           |       SpotifyPrivateAPI.dll
+    |           |       
+    |           \---refint
+    |                   SpotifyPrivateAPI.dll
+    |                   
+    \---src
+            Album.cs
+            Artist.cs
+            Auth.cs
+            Playlist.cs
+            PlaylistContent.cs
+            SpotifyPrivateAPI.cs
+            Track.cs
+            User.cs
+            UserSearch.cs
+            

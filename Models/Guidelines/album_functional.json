@@ -1,0 +1,97 @@
+﻿{
+  "Classification": "Album Functional",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "Very popular albums that match the exact intent of the query.",
+          "Conditions": {
+            "OutputType": "Album",
+            "MatchType": "Exact",
+            "Popularity": "Very Popular",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is a very popular album matching the exact intent of the query."
+        }
+      ],
+      "Examples": [
+        "[albums by European Musicians] - 'Future Nostalgia' by Dua Lipa",
+        "[pop albums] - '1989' by Taylor Swift",
+        "[Albums with a number in the title] - '25' by Adele"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Albums with medium popularity that match the exact intent.",
+          "Conditions": {
+            "OutputType": "Album",
+            "MatchType": "Exact",
+            "Popularity": "Medium",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is a medium popularity album matching the query intent."
+        }
+      ],
+      "Examples": [
+        "[rock albums] - 'Forever Changes' by Love",
+        "[albums by Canadian artists] - 'Now' by Shania Twain",
+        "[albums released in 2023] - 'Okemah Rising' by the Dropkick Murphys"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Unpopular albums that match the exact intent of the query.",
+          "Conditions": {
+            "OutputType": "Album",
+            "MatchType": "Exact",
+            "Popularity": "Unpopular",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is an unpopular album matching the query intent."
+        }
+      ],
+      "Examples": [
+        "[albums that have a Spanish name] - 'El Sol' by Average Rap Band",
+        "[albums by artists from Seattle] - 'Town Story' by Dusty Cubby",
+        "[alternative albums] - 'All the King’s Ashes' by Brother Townsend"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Unrelated exact title matches.",
+          "Conditions": {
+            "OutputType": "Album",
+            "MatchType": "Exact",
+            "IntentMatch": false
+          },
+          "ExplanationTemplate": "- Output is an unrelated album with an exact title match."
+        }
+      ],
+      "Examples": []
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Any other content not matching the query intent.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated content."
+        }
+      ],
+      "Examples": [
+        "[albums from 2020] - 'The Fame' by Lady Gaga",
+        "[albums by Scottish DJs] - 'Listen' by David Guetta"
+      ]
+    }
+  ]
+}
+

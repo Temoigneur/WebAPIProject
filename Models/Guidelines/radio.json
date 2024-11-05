@@ -1,0 +1,288 @@
+﻿{
+  "Classification": "Radio",
+  "SubClassifications": [
+    {
+      "SubClassification": "Broadcast Radio",
+      "RatingLevels": [
+        {
+          "RatingCategory": "Perfect",
+          "Criteria": [
+            {
+              "Description": "User is looking for a specific live radio; intent is very clear.",
+              "Conditions": {
+                "OutputType": "RadioStation",
+                "MatchType": "Exact",
+                "IntentMatch": true,
+                "LocationMatch": true
+              },
+              "ExplanationTemplate": "- Output is the exact radio station matching the query."
+            }
+          ],
+          "Examples": [
+            "[106.5] – '106.5 The Beat' (Richmond, Virginia)",
+            "[106.5] – '106.5 Kiss FM' (Huntsville, AL)",
+            "[106.1] – '106.1 KMEL' (San Francisco)",
+            "[106.1] – 'HITS 106.1' (Seattle/Tacoma)",
+            "[fox sports radio] – 'Fox Sports Radio'",
+            "[bbc radio world service] – 'BBC World Service'"
+          ]
+        },
+        {
+          "RatingCategory": "Excellent",
+          "Criteria": [
+            {
+              "Description": "Content that very clearly satisfies the intent of the query.",
+              "Conditions": {
+                "OutputType": "RadioStation",
+                "MatchType": "Related",
+                "IntentMatch": true
+              },
+              "ExplanationTemplate": "- Output is a radio station closely matching the query."
+            }
+          ],
+          "Examples": [
+            "[bbc radio] – 'BBC Radio 4'"
+          ]
+        },
+        {
+          "RatingCategory": "Good",
+          "Criteria": [
+            {
+              "Description": "Content that satisfies a secondary intent.",
+              "Conditions": {
+                "OutputType": [ "Song", "ArtistPage" ],
+                "Relevance": "Partial"
+              },
+              "ExplanationTemplate": "- Output partially satisfies the query."
+            }
+          ],
+          "Examples": [
+            "[bbc] – The song 'BBC' by Jay-Z"
+          ]
+        },
+        {
+          "RatingCategory": "Acceptable",
+          "Criteria": [
+            {
+              "Description": "Content that poorly satisfies a secondary intent; unpopular or less relevant stations.",
+              "Conditions": {
+                "Popularity": [ "Unpopular", "Unknown" ],
+                "Relevance": "Low"
+              },
+              "ExplanationTemplate": "- Output is an unpopular or less relevant content."
+            }
+          ],
+          "Examples": [
+            "[kool fm] – 'Kool FM (Live at Funkhaus Berlin)'",
+            "[Radio Dunedin] – 'OAR FM Dunedin'",
+            "[iHeart pop radio] – 'Pop Playlists on Apple Music'"
+          ]
+        },
+        {
+          "RatingCategory": "Unacceptable",
+          "Criteria": [
+            {
+              "Description": "Content not related to the intended radio.",
+              "Conditions": {
+                "Relevance": "None"
+              },
+              "ExplanationTemplate": "- Output is unrelated to the query."
+            }
+          ],
+          "Examples": [
+            "[kmle] – Artist page for KYLE",
+            "[GB radio] – 'Lullabies' editorial radio station",
+            "[106.5] – '106.7 K-LOVE Radio WKVK'"
+          ]
+        }
+      ]
+    },
+    {
+      "SubClassification": "Apple Music Hosted Radio",
+      "RatingLevels": [
+        {
+          "RatingCategory": "Perfect",
+          "Criteria": [
+            {
+              "Description": "The intended Apple Music radio station or radio show.",
+              "Conditions": {
+                "OutputType": [ "RadioStation", "RadioShow" ],
+                "MatchType": "Exact",
+                "IntentMatch": true
+              },
+              "ExplanationTemplate": "- Output is the exact Apple Music radio station or show."
+            }
+          ],
+          "Examples": [
+            "[Apple Music hits] – 'Apple Music Hits'",
+            "[Beats 1 radio] – 'Apple Music 1'",
+            "[after school radio] – 'After School Radio'"
+          ]
+        },
+        {
+          "RatingCategory": "Excellent",
+          "Criteria": [
+            {
+              "Description": "An episode from the intended radio show.",
+              "Conditions": {
+                "OutputType": "RadioEpisode",
+                "MatchType": "FromShow",
+                "IntentMatch": true
+              },
+              "ExplanationTemplate": "- Output is an episode from the intended radio show."
+            }
+          ],
+          "Examples": [
+            "[queen radio nicki] – An episode from 'Queen Radio' by Nicki Minaj",
+            "[after school radio] – 'Mark Finds a Gemstone' episode"
+          ]
+        },
+        {
+          "RatingCategory": "Good",
+          "Criteria": [
+            {
+              "Description": "Content that satisfies a secondary intent, like artist pages or playlists.",
+              "Conditions": {
+                "OutputType": [ "ArtistPage", "Playlist" ],
+                "Relevance": "Partial"
+              },
+              "ExplanationTemplate": "- Output partially satisfies the query."
+            }
+          ],
+          "Examples": [
+            "[queen radio nicki] – Artist page for Nicki Minaj",
+            "[80s radio with Huey Lewis] – Artist page for Huey Lewis & The News",
+            "[back porch country radio] – 'The Back Porch Country' playlist"
+          ]
+        },
+        {
+          "RatingCategory": "Acceptable",
+          "Criteria": [
+            {
+              "Description": "Content that poorly satisfies a secondary intent; unpopular or irrelevant.",
+              "Conditions": {
+                "Popularity": [ "Unpopular", "Unknown" ],
+                "Relevance": "Low"
+              },
+              "ExplanationTemplate": "- Output is an unpopular or irrelevant content."
+            }
+          ],
+          "Examples": [
+            "[the 411] – Artist page for 411 (unpopular artist)"
+          ]
+        },
+        {
+          "RatingCategory": "Unacceptable",
+          "Criteria": [
+            {
+              "Description": "Content not related to the intended radio.",
+              "Conditions": {
+                "Relevance": "None"
+              },
+              "ExplanationTemplate": "- Output is unrelated to the query."
+            }
+          ],
+          "Examples": [
+            "[radio] – Artist page for 'The Radio' (should return 'Apple Music 1')"
+          ]
+        }
+      ]
+    },
+    {
+      "SubClassification": "Editorial Radio",
+      "RatingLevels": [
+        {
+          "RatingCategory": "Perfect",
+          "Criteria": [
+            {
+              "Description": "A radio station that satisfies the primary intent and is high-quality.",
+              "Conditions": {
+                "OutputType": "RadioStation",
+                "MatchType": "Exact",
+                "Quality": "High",
+                "IntentMatch": true
+              },
+              "ExplanationTemplate": "- Output is a high-quality radio station matching the query."
+            }
+          ],
+          "Examples": [
+            "[country music radio] – 'Pure Country Radio' by Apple Music",
+            "[k-pop songs radio] – 'K-pop Radio' by Apple Music",
+            "[relaxation music radio] – 'Ambi Nature Radio'"
+          ]
+        },
+        {
+          "RatingCategory": "Excellent",
+          "Criteria": [
+            {
+              "Description": "Radio stations in the intended genre but more specific.",
+              "Conditions": {
+                "OutputType": "RadioStation",
+                "Specificity": "MoreSpecific",
+                "IntentMatch": true
+              },
+              "ExplanationTemplate": "- Output is a specific radio station in the intended genre."
+            }
+          ],
+          "Examples": [
+            "[country music radio] – '80’s & 90’s Country Radio' by Apple Music"
+          ]
+        },
+        {
+          "RatingCategory": "Good",
+          "Criteria": [
+            {
+              "Description": "High-quality playlists and albums in the intended genre.",
+              "Conditions": {
+                "OutputType": [ "Playlist", "Album" ],
+                "Quality": "High",
+                "IntentMatch": true
+              },
+              "ExplanationTemplate": "- Output is a high-quality playlist or album matching the query."
+            }
+          ],
+          "Examples": [
+            "[k-pop songs radio] – 'The A-List: K-Pop' playlist",
+            "[classic rock radio] – 'Classic Rock' various artists album"
+          ]
+        },
+        {
+          "RatingCategory": "Acceptable",
+          "Criteria": [
+            {
+              "Description": "Content that poorly satisfies a secondary intent.",
+              "Conditions": {
+                "OutputType": [ "ArtistPage", "Song", "Album" ],
+                "Quality": "Low",
+                "Relevance": "Low"
+              },
+              "ExplanationTemplate": "- Output poorly satisfies a secondary intent."
+            }
+          ],
+          "Examples": [
+            "[country music radio] – Artist page for Blake Shelton",
+            "[k-pop songs radio] – Song 'Likey' by Twice",
+            "[relaxation music radio] – Song 'Moonlight' by Relaxation Music"
+          ]
+        },
+        {
+          "RatingCategory": "Unacceptable",
+          "Criteria": [
+            {
+              "Description": "Content not related to the intended radio.",
+              "Conditions": {
+                "Relevance": "None"
+              },
+              "ExplanationTemplate": "- Output is unrelated to the query."
+            }
+          ],
+          "Examples": [
+            "[jazz radio] – Artist page for Jauz",
+            "[country music radio] – 'Radio' by Lana Del Rey"
+          ]
+        }
+      ]
+    }
+  ]
+}
+

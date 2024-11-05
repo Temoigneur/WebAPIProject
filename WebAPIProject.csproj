@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Models\Guidelines\ClassificationGuidelines.cs~RF301ee208.TMP" />
+    <None Remove="Models\Guidelines\RatingLevel.cs~RF34c69152.TMP" />
+    <None Remove="Models\Music\CityData.cs~RF30fd7279.TMP" />
+    <None Remove="Models\Music\PlayCount.cs~RF34abd36f.TMP" />
+    <None Remove="Models\RatingResponse.cs~RF25dde7c5.TMP" />
+    <None Remove="Models\Rating\PopularityData.cs~RF35be943a.TMP" />
+    <None Remove="Models\Rating\RatingContext.cs~RF311a11dd.TMP" />
+    <None Remove="Models\Rating\RatingRequest.cs~RF2fed0bbb.TMP" />
+    <None Remove="Models\Rating\RatingRequest.cs~RF3102947f.TMP" />
+    <None Remove="Services\ContentData.cs~RF31043733.TMP" />
+    <None Remove="Services\IPopularityService.cs~RF35d26b44.TMP" />
+    <None Remove="Services\IRatingService.cs~RF31162365.TMP" />
+    <None Remove="Services\IRatingService.cs~RF35ef0d78.TMP" />
+    <None Remove="Services\ISpotifyService.cs~RF35dd8733.TMP" />
+    <None Remove="Services\SpotifyService.cs~RF2fd827c5.TMP" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\SpotifyPrivateAPI-master\SpotifyPrivateAPI.csproj" />
+  </ItemGroup>
+
+</Project>

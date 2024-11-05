@@ -1,0 +1,98 @@
+﻿{
+  "Classification": "Song Functional",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "Very popular music that matches the exact intent of the query.",
+          "Conditions": {
+            "OutputType": [ "Song", "Album" ],
+            "MatchType": "Exact",
+            "Popularity": "Very Popular",
+            "AllSongsMatchIntent": true
+          },
+          "ExplanationTemplate": "- Output is a very popular song/album matching the query intent."
+        }
+      ],
+      "Examples": [
+        "[songs by artists who were born in New Mexico] – 'Take Me Home, Country Roads'",
+        "[songs about owning a house] – 'Our House' by Madness",
+        "[covers of Dolly Parton songs] – 'I Will Always Love You' by Whitney Houston",
+        "[songs with a 121 bpm] – 'Call Me Maybe' by Carly Rae Jepsen"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Music content with medium popularity.",
+          "Conditions": {
+            "OutputType": [ "Song", "Album" ],
+            "MatchType": "Exact",
+            "Popularity": "Medium",
+            "AllSongsMatchIntent": true
+          },
+          "ExplanationTemplate": "- Output is a medium popularity song/album matching the query intent."
+        }
+      ],
+      "Examples": [
+        "[songs about school] – 'Me and Julio Down by the Schoolyard' by Paul Simon",
+        "[songs by Canadian artists] – 'Rock This Country' by Shania Twain",
+        "[live songs from 2010s] – 'He Is (Live)' by Ghost"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Unpopular music content that matches the exact intent and secondary intents.",
+          "Conditions": {
+            "OutputType": [ "Song", "Album", "ArtistPage" ],
+            "MatchType": "Exact",
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "Relevance": "Partial"
+          },
+          "ExplanationTemplate": "- Output is an unpopular song/album matching the query."
+        }
+      ],
+      "Examples": [
+        "[songs that have a Spanish title] – 'Te Amo' by Apache 16",
+        "[songs recorded in July 2021] – 'Sofa' by LuaLua"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Unrelated exact title matches.",
+          "Conditions": {
+            "OutputType": [ "Song", "Album" ],
+            "MatchType": "Exact",
+            "Relevance": "Low"
+          },
+          "ExplanationTemplate": "- Output is an unrelated exact title match."
+        }
+      ],
+      "Examples": [
+        "No examples provided in the guidelines."
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Any other content.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated to the query."
+        }
+      ],
+      "Examples": [
+        "[songs by artists from Seattle] – 'Thunder' by Imagine Dragons",
+        "[disney songs for a bbq] – Theme Song of 'Jurassic Park'"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+﻿{
+  "Classification": "Playlist Functional",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "High-quality playlists and Activity/Mood pages relevant to the query.",
+          "Conditions": {
+            "OutputType": [ "Playlist", "ActivityPage" ],
+            "MatchType": "Exact",
+            "Quality": "High",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is a high-quality playlist or page matching the query intent."
+        }
+      ],
+      "Examples": [
+        "[90s playlist] – '90s Smash Hits' playlist by Filtr",
+        "[dance party playlist] – 'Party Starters' playlist by Apple Music Pop",
+        "[workout playlist] – 'Pure Workout' by Apple Music",
+        "[workout playlist] – The Fitness Activity page containing relevant playlists"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Content that satisfies the intent but is a little more specific.",
+          "Conditions": {
+            "OutputType": [ "Playlist", "Album" ],
+            "Specificity": "MoreSpecific",
+            "Quality": "High",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is a high-quality but more specific content matching the query."
+        }
+      ],
+      "Examples": [
+        "[pop playlist] – 'Pop Hits: 2020' playlist by Apple Music",
+        "[pop playlist] – 'Workout Pop' playlist by Apple Music",
+        "[workout playlist] – 'Hip-Hop Workout' by Apple Music",
+        "[90s playlist] – '90s Hits' album by Various Artists",
+        "[pop playlist] – 'NOW That’s What I Call Music! Vol. 73'"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Content which only partially satisfies the intent but is still high-quality.",
+          "Conditions": {
+            "OutputType": [ "RadioStation", "MusicVideo", "Album", "Playlist" ],
+            "Quality": "High",
+            "Relevance": "Partial"
+          },
+          "ExplanationTemplate": "- Output partially satisfies the query but is high-quality."
+        }
+      ],
+      "Examples": [
+        "[90s playlist] – 'The '90s' Radio station by Apple Music",
+        "[rock playlist] – 'Nirvana Essentials' playlist",
+        "[90s playlist] – 'Nothing Compares 2 U' by Sinéad O'Connor"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Content that poorly satisfies a secondary intent of the query.",
+          "Conditions": {
+            "OutputType": [ "ArtistPage", "Song", "Album" ],
+            "Quality": "Low",
+            "Relevance": "Low",
+            "Popularity": [ "Unpopular", "Unknown" ]
+          },
+          "ExplanationTemplate": "- Output poorly satisfies a secondary intent."
+        }
+      ],
+      "Examples": [
+        "[party playlist] – Beyoncé's artist page"
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Content that is not part of the specified genre.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated to the specified genre."
+        }
+      ],
+      "Examples": []
+    }
+  ]
+}

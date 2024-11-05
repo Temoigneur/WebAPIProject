@@ -1,0 +1,99 @@
+﻿{
+  "Classification": "Soundtrack Navigational",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "The intended content implied by the query.",
+          "Conditions": {
+            "OutputType": "Album",
+            "MatchType": "Exact",
+            "AlbumType": "Soundtrack",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is the exact soundtrack matching the query."
+        }
+      ],
+      "Examples": [
+        "[the descendants soundtrack] – 'Descendants (Original TV Movie Soundtrack)'",
+        "[the fast and the furious soundtrack collection] – 'The Fast and the Furious Soundtrack Collection'",
+        "[deadpool soundtrack] – 'Deadpool (Original Soundtrack Album)'",
+        "[friday the 13th main theme] – 'Friday the 13th Main Theme' (Single)",
+        "[frozen 2] – 'Frozen 2 (Original Motion Picture Soundtrack) [Deluxe Edition]'"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Content that satisfies a dominant intent of the query, like individual songs from the soundtrack or other versions.",
+          "Conditions": {
+            "OutputType": [ "Song", "Album" ],
+            "MatchType": [ "FromSoundtrack", "Version" ],
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is a song from the soundtrack or another relevant version."
+        }
+      ],
+      "Examples": [
+        "[back to the future soundtrack] – 'Back To the Future' song from the soundtrack",
+        "[assassins creed] – 'Assassin's Creed Valhalla: The Ravens Saga (Original Soundtrack)'",
+        "[descendants] – 'Descendants 3 (Original TV Movie Soundtrack)'"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Popular content which only partially satisfies the intent, like artist pages of the soundtrack or secondary intents.",
+          "Conditions": {
+            "OutputType": [ "ArtistPage", "Album" ],
+            "Relevance": "Partial",
+            "Popularity": "Popular"
+          },
+          "ExplanationTemplate": "- Output is related content that partially satisfies the query."
+        }
+      ],
+      "Examples": [
+        "[beauty and the beast] – 'Beauty and the Beast: The Broadway Musical (Original Broadway Cast Recording)'",
+        "[bridgerton] – 'The Unofficial Bridgerton Musical'"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Content that only poorly satisfies the intent, including lower quality or unpopular pieces.",
+          "Conditions": {
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "Relevance": "Low"
+          },
+          "ExplanationTemplate": "- Output is an unpopular or low-quality content with matching title."
+        }
+      ],
+      "Examples": [
+        "[frozen] – 'Frozen' by Madonna & Sickick",
+        "[guardians of the galaxy] – 'Guardians Of The Galaxy, Vol.1 - Sleeping Lullabies for Babies Piano Covers'"
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Content not related to the query or has no perceived relevance.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated to the query."
+        }
+      ],
+      "Examples": [
+        "[outer banks soundtrack] – Artist page for Gabriel Yared",
+        "[it soundtrack] – 'Purple Rain' (no relevance to query)"
+      ]
+    }
+  ]
+}
+
+}

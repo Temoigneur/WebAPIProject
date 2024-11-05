@@ -1,0 +1,90 @@
+﻿{
+  "Classification": "Playlist Navigational",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "User is looking for a specific playlist; intent is very clear.",
+          "Conditions": {
+            "OutputType": "Playlist",
+            "MatchType": "Exact",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is the exact playlist matching the query."
+        }
+      ],
+      "Examples": [
+        "[taylor swift deep cuts] – Playlist 'Taylor Swift: Deep Cuts' by Apple Music",
+        "[‘00s r&b essentials] – Playlist '’00s Hip-Hop/R&B Essentials' by Apple Music",
+        "[kanye west essentials] – 'Kanye West Essentials' by Apple Music Hip-Hop"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Content that satisfies a dominant intent of the query, like video playlists.",
+          "Conditions": {
+            "OutputType": "Playlist",
+            "MatchType": "Related",
+            "PlaylistType": "Video",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is a video playlist satisfying the query intent."
+        }
+      ],
+      "Examples": [
+        "[kanye west essentials] – 'Kanye West Video Essentials' by Apple Music Hip-Hop"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Popular content which only partially satisfies the intent, such as artist pages or songs from the playlist.",
+          "Conditions": {
+            "OutputType": [ "ArtistPage", "Song", "Playlist" ],
+            "Relevance": "Partial",
+            "Popularity": "Popular"
+          },
+          "ExplanationTemplate": "- Output is related content that partially satisfies the query."
+        }
+      ],
+      "Examples": [
+        "[get to know taylor swift] – Artist page for Taylor Swift",
+        "[kanye west essentials] – Songs by Kanye West",
+        "[‘00s r&b essentials] – Playlist '’90s R&B Essentials'",
+        "[rap life playlist] – 'California Breeze' by Lil Baby (a song from the playlist)"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Content related to the query but unpopular or poorly satisfies a secondary intent.",
+          "Conditions": {
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "Relevance": "Low"
+          },
+          "ExplanationTemplate": "- Output is an unpopular or poorly relevant content."
+        }
+      ],
+      "Examples": []
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Content not related to the query or has no perceived relevance.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated to the query."
+        }
+      ],
+      "Examples": []
+    }
+  ]
+}
+

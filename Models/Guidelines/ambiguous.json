@@ -1,0 +1,82 @@
+﻿{
+  "Classification": "Ambiguous",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "Content very likely to satisfy a primary intent of the ambiguous query; most popular content.",
+          "Conditions": {
+            "Popularity": "Very Popular",
+            "IntentMatch": "Likely",
+            "Relevance": "High"
+          },
+          "ExplanationTemplate": "- Output is the most popular content likely matching the ambiguous query."
+        }
+      ],
+      "Examples": [
+        "[blue] – 'Feeling Blue' category page by Apple Music",
+        "[blue] – 'Blue (Da Ba Dee)' by Eiffel 65"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Content clearly satisfying the intent but less popular or less known.",
+          "Conditions": {
+            "Popularity": "Medium",
+            "IntentMatch": "Likely",
+            "Relevance": "High"
+          },
+          "ExplanationTemplate": "- Output satisfies the intent but is less popular."
+        }
+      ],
+      "Examples": []
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Content partially satisfying the intent or satisfying a secondary intent.",
+          "Conditions": {
+            "Popularity": [ "Medium", "Unpopular" ],
+            "Relevance": "Partial"
+          },
+          "ExplanationTemplate": "- Output partially satisfies the ambiguous query."
+        }
+      ],
+      "Examples": [
+        "[blue] – Artist page for 'Blue October'"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Content related but of poor quality, not popular, or poorly satisfies a secondary intent.",
+          "Conditions": {
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "Relevance": "Low"
+          },
+          "ExplanationTemplate": "- Output is related but of poor quality or popularity."
+        }
+      ],
+      "Examples": []
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Content that does not satisfy any of the above conditions.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated to the ambiguous query."
+        }
+      ],
+      "Examples": []
+    }
+  ]
+}
+

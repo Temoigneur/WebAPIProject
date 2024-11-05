@@ -1,0 +1,99 @@
+﻿{
+  "Classification": "Video Navigational",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "Results that satisfy the primary intent of the query, like specific TV shows, episodes, or music videos.",
+          "Conditions": {
+            "OutputType": [ "TVShow", "Episode", "MusicVideo", "VideoPlaylist" ],
+            "MatchType": "Exact",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is the exact video content matching the query."
+        }
+      ],
+      "Examples": [
+        "[carpool karaoke] – 'Carpool Karaoke: The Series'",
+        "[sicko mode video] – Music video for 'Sicko Mode' by Travis Scott",
+        "[carpool karaoke shakira] – Episode featuring Shakira",
+        "[justin bieber music videos] – 'Justin Bieber Video Essentials'",
+        "[peaches video] – Music video 'Peaches' by Justin Bieber"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Content that satisfies a dominant intent and is relevant.",
+          "Conditions": {
+            "OutputType": [ "Song", "Episode" ],
+            "MatchType": [ "FromVideo", "Related" ],
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is content closely related to the video query."
+        }
+      ],
+      "Examples": [
+        "[sicko mode video] – Song 'Sicko Mode' by Travis Scott",
+        "[toosie slide music video] – Song 'Toosie Slide' by Drake",
+        "[carpool karaoke] – 'Carpool Karaoke Shakira & Trevor Noah' episode",
+        "[justin bieber music videos] – Individual music video 'Peaches' by Justin Bieber"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Content satisfying a secondary intent, like artist pages or other content by the artist.",
+          "Conditions": {
+            "OutputType": [ "ArtistPage", "Song", "Album", "MusicVideo" ],
+            "Relevance": "Related",
+            "IntentMatch": "Secondary"
+          },
+          "ExplanationTemplate": "- Output is related content by the artist."
+        }
+      ],
+      "Examples": [
+        "[sicko mode video] – Music video for 'Yosemite' by Travis Scott",
+        "[sicko mode video] – Artist page for Travis Scott",
+        "[justin bieber music videos] – Artist page for Justin Bieber",
+        "[peaches video] – Album 'Justice' by Justin Bieber",
+        "[peaches video] – Music video 'Peaches' by KAI",
+        "[peaches video] – Music video 'Anyone' by Justin Bieber"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Content that only poorly satisfies the intent; lower quality or unpopular pieces.",
+          "Conditions": {
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "Relevance": "Low"
+          },
+          "ExplanationTemplate": "- Output is an unpopular or low-quality content."
+        }
+      ],
+      "Examples": [
+        "[sicko mode video] – 'Sicko Mode [B-Mix]' music video by Bagstheboss",
+        "[peaches video] – Playlist 'Pop Drive'"
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Content not related to the query, has no perceived relevance, or is misleading.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated or misleading content."
+        }
+      ],
+      "Examples": []
+    }
+  ]
+}
+

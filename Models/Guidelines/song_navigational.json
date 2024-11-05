@@ -1,0 +1,118 @@
+﻿{
+  "Classification": "Song Navigational",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "The particular song implied by the query, satisfying the primary intent.",
+          "Conditions": {
+            "OutputType": "Song",
+            "MatchType": "Exact",
+            "Popularity": "Very Popular",
+            "Version": "Original"
+          },
+          "ExplanationTemplate": "- Output is the exact song matching the query."
+        },
+        {
+          "Description": "Very popular cover/remix/live/acoustic version if it is more popular than the original.",
+          "Conditions": {
+            "OutputType": "Song",
+            "MatchType": "Exact",
+            "Popularity": "Very Popular",
+            "Version": [ "Cover", "Remix", "Live", "Acoustic" ],
+            "IsMorePopularThanOriginal": true
+          },
+          "ExplanationTemplate": "- Output is a more popular version of the song implied by the query."
+        }
+      ],
+      "Examples": [
+        "[jamming bob marley] – the song 'Jamming' by Bob Marley",
+        "[let it go] – the song 'Let It Go' from 'Frozen' by Idina Menzel",
+        "[ed sheeran perfect] – song 'Perfect' from the artist's official album '÷ (Deluxe)'",
+        "[yoü and i] – the song 'Yoü And I' by Lady Gaga",
+        "[respect] – 'Respect' by Aretha Franklin",
+        "[i will always love you] – 'I Will Always Love You' by Whitney Houston"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "A popular piece of content which satisfies a dominant intent of the song query.",
+          "Conditions": {
+            "OutputType": [ "Song", "MusicVideo" ],
+            "MatchType": "Exact",
+            "Popularity": "Popular",
+            "Version": [ "Original", "Remastered" ]
+          },
+          "ExplanationTemplate": "- Output is a popular version of the song matching the query."
+        }
+      ],
+      "Examples": [
+        "[i will always love you] – Dolly Parton's original song",
+        "[respect] – the song by Otis Redding",
+        "[yoü and i] – the music video for 'Yoü And I' by Lady Gaga",
+        "[ed sheeran perfect] – song 'Perfect' by Ed Sheeran from a compilation album",
+        "[home] – song by Phillip Phillips"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Content which only partially satisfies the intent or popular secondary intents.",
+          "Conditions": {
+            "OutputType": [ "Song", "ArtistPage", "Playlist", "Album" ],
+            "Relevance": "Partial",
+            "Popularity": "Popular"
+          },
+          "ExplanationTemplate": "- Output is related content or popular secondary intent."
+        }
+      ],
+      "Examples": [
+        "[blank space] – 'Taylor Swift Essentials' playlist by Apple Music",
+        "[yoü and i] – the artist page for Lady Gaga",
+        "[let it go] – song 'Let It Go' by Playboi Carti",
+        "[home] – 'The Piano Guys' rendition of 'Home'"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Content which only poorly satisfies the intent of the query.",
+          "Conditions": {
+            "OutputType": [ "Song", "Playlist", "Album" ],
+            "Relevance": "Low",
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "Version": [ "Remix", "Live", "Karaoke", "Acoustic" ]
+          },
+          "ExplanationTemplate": "- Output is a poorly relevant or unpopular version."
+        }
+      ],
+      "Examples": [
+        "[let it go] – the artist page for Playboi Carti",
+        "[let it go] – song 'Let It Go' by Zac Brown Band",
+        "[you and i] – the music video 'You and I Tonight' by Faber Drive"
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Content that is not related to the song and has no perceived relevance.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated to the query."
+        }
+      ],
+      "Examples": [
+        "[jamming bob marley] – 'Just Jammin’' by Gramatik",
+        "[sleeping in the blacktop] – The album 'Zen Garden 101' by Ritual Candles",
+        "[rockstar post malone clean] – 'Rockstar' by Post Malone (explicit version)"
+      ]
+    }
+  ]
+}

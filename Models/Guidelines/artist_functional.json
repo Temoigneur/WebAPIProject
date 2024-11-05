@@ -1,0 +1,98 @@
+﻿{
+  "Classification": "Artist Functional",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "Very popular artists that match the exact intent of the query.",
+          "Conditions": {
+            "OutputType": "ArtistPage",
+            "MatchType": "Exact",
+            "Popularity": "Very Popular"
+          },
+          "ExplanationTemplate": "- Output is a very popular artist matching the query intent."
+        }
+      ],
+      "Examples": [
+        "[European musicians] – Elton John",
+        "[pop artists] – Ed Sheeran",
+        "[female artists] – Taylor Swift"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Artists with medium popularity that match the exact intent.",
+          "Conditions": {
+            "OutputType": "ArtistPage",
+            "MatchType": "Exact",
+            "Popularity": "Medium"
+          },
+          "ExplanationTemplate": "- Output is a medium popularity artist matching the query intent."
+        }
+      ],
+      "Examples": [
+        "[rock artists] – Pixies",
+        "[Canadian artists] – Anne Murray",
+        "[artists born before 2000] – Robbie Williams"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Unpopular artists that match the exact intent or content by popular artists that exactly match the intent.",
+          "Conditions": {
+            "OutputType": [ "ArtistPage", "Song" ],
+            "MatchType": "Exact",
+            "Popularity": [ "Unpopular", "Popular" ]
+          },
+          "ExplanationTemplate": "- Output is an artist or song matching the exact intent."
+        }
+      ],
+      "Examples": [
+        "[artists with multiple stage names] – 'Gold Digger' by Kanye West",
+        "[artists that performed at Tomorrowland in 2022] – Axel Haube",
+        "[artists with more than 3 band members] – 'One' by Metallica"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Unrelated exact title matches as well as music by unpopular artists.",
+          "Conditions": {
+            "OutputType": [ "ArtistPage", "Song" ],
+            "MatchType": "Exact",
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "Relevance": "Low"
+          },
+          "ExplanationTemplate": "- Output is an unrelated exact match or unpopular artist."
+        }
+      ],
+      "Examples": [
+        "[songwriters] – 'The right way' by The Songwriters",
+        "[artists from Germany] – 'You' by Noah Appelhans"
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Any other content not matching the query intent.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated to the query."
+        }
+      ],
+      "Examples": [
+        "[Canadian artists] – John Denver",
+        "[artists born before 1990] – Phoebe Bridgers",
+        "[artists similar to Ed Sheeran] – Ed Sheeran"
+      ]
+    }
+  ]
+}

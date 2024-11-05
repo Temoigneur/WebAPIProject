@@ -1,0 +1,108 @@
+﻿{
+  "Classification": "Genre/Category",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "Apple Music curated Playlists, Stations, Category Pages exclusively matching the exact intent.",
+          "Conditions": {
+            "OutputType": [ "Playlist", "Station", "CategoryPage" ],
+            "CuratedBy": "Apple Music",
+            "IntentMatch": "Exact",
+            "ContentExclusive": true
+          },
+          "ExplanationTemplate": "- Output is an Apple Music curated content exclusively matching the query."
+        }
+      ],
+      "Examples": [
+        "[pop] – 'Apple Music Pop'",
+        "[pop] – 'The A-List: Pop' playlist by Apple Music",
+        "[pop] – 'Apple Music Pop' Category page",
+        "[white noise] – 'White Noise 1 Hour Long'",
+        "[hits] – 'Top 100: Italy' (if in Italian storefront)",
+        "[90s music] – 'Apple Music' Category page for '90s music"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Third-party curated content exclusively matching the intent, or Apple Music content more specific than the intent.",
+          "Conditions": {
+            "OutputType": [ "Playlist", "Station", "Album" ],
+            "IntentMatch": "Exact",
+            "ContentSpecificity": "MoreSpecific",
+            "ContentExclusive": true
+          },
+          "ExplanationTemplate": "- Output is curated content matching the intent or more specific."
+        }
+      ],
+      "Examples": [
+        "[pop] – 'Pop Hits: 2020' playlist by Apple Music",
+        "[pop] – 'Workout Pop' playlist by Apple Music",
+        "[pop] – 'Heartbreak Pop' playlist by Apple Music",
+        "[hits] – 'Top 100: Global'",
+        "[90s music] – '90s Alternative Essentials' playlist by Apple Music",
+        "[pop] – 'NOW That’s What I Call Music! Vol. 73'"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Popular songs, albums, music videos, or artist pages matching the intent.",
+          "Conditions": {
+            "OutputType": [ "Song", "Album", "MusicVideo", "ArtistPage" ],
+            "IntentMatch": "Exact",
+            "Popularity": "Popular",
+            "Relevance": "Partial"
+          },
+          "ExplanationTemplate": "- Output partially satisfies the intent but is high-quality."
+        }
+      ],
+      "Examples": [
+        "[rock music] – 'Mr. Brightside' by The Killers",
+        "[music from the 90s] – 'No Scrubs' by TLC",
+        "[songs from the 70s from the beatles] – Artist page for The Beatles",
+        "[90s workout pop] – '90s Pop' playlist"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Unpopular songs or matching titles that poorly satisfy the intent.",
+          "Conditions": {
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "Relevance": "Low"
+          },
+          "ExplanationTemplate": "- Output poorly satisfies the query intent."
+        }
+      ],
+      "Examples": [
+        "[dance music] – 'Lit Cigarette' by SDC",
+        "[beach music] – 'Beach Music' by J.D. Pederson"
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Any other content not matching the query intent.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated content."
+        }
+      ],
+      "Examples": [
+        "[rock] – A piano concerto by Beethoven",
+        "[rock] – Artist page for Bob Marley",
+        "[hits] – Non-Apple Music playlist 'Ballermann Hits 2022' (if in Italian storefront)",
+        "[90s music] – 'Hip-Hop Hits: 2020' playlist by Apple Music"
+      ]
+    }
+  ]
+}
+

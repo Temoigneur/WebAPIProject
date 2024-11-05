@@ -1,0 +1,101 @@
+﻿{
+  "Classification": "Curator",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "The intended Curator page.",
+          "Conditions": {
+            "OutputType": "CuratorPage",
+            "MatchType": "Exact",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is the curator page matching the query."
+        }
+      ],
+      "Examples": [
+        "[Spinnin’ Records] – Curator page for 'Spinnin’ Records'",
+        "[boiler room] – Curator page for 'Boiler Room'",
+        "[tiktok] – Curator page for 'TikTok'"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Curated playlists and albums by the intended curator, and relevant high-quality playlists from other reputable providers.",
+          "Conditions": {
+            "OutputType": [ "Playlist", "Album" ],
+            "CuratedBy": [ "IntendedCurator", "ReputableProvider" ],
+            "Quality": "High",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is curated content matching the query."
+        }
+      ],
+      "Examples": [
+        "[Spinnin’ Records] – 'Hardest Drops' playlist by Spinnin' Records",
+        "[Spinnin’ Records] – Compilation album 'Spinnin Records Best of Dance 2020'",
+        "[boiler room] – 'Boiler Room Radio: Extended Interviews - Pierre Kwenders'",
+        "[boiler room] – 'Boiler Room Playlist - Ep 3'",
+        "[tiktok] – 'TikTok Dance' playlist by TikTok",
+        "[tiktok] – 'TikTok Songs' playlist by Topsify"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Content partially satisfying the intent, like songs on a curated compilation album.",
+          "Conditions": {
+            "OutputType": "Song",
+            "FromCuratedAlbum": true,
+            "IntentMatch": "Partial"
+          },
+          "ExplanationTemplate": "- Output is a song from a curated album matching the query."
+        }
+      ],
+      "Examples": [
+        "[Spinnin’ Records] – Song 'Day Or Night' from a compilation album by the curator",
+        "[boiler room] – Song 'Y Is la Ves' from a compilation album by the curator",
+        "[tiktok] – 'Tik Tok' by Kesha (secondary intent)"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Content that poorly satisfies the intent; lower quality or unpopular pieces with matching title.",
+          "Conditions": {
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "Relevance": "Low"
+          },
+          "ExplanationTemplate": "- Output poorly satisfies the query intent."
+        }
+      ],
+      "Examples": [
+        "[Spinnin’ Records] – A song titled 'Spinning Records'",
+        "[tiktok] – An unknown song by an artist titled 'Tik Tok'"
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Content not related to the curator; likely to mislead users.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated or misleading content."
+        }
+      ],
+      "Examples": [
+        "[Spinnin’ Records] – Song 'Issues' not by the curator",
+        "[boiler room] – 'Boiler' by Limp Bizkit",
+        "[tiktok] – Artist named 'T.O.K'"
+      ]
+    }
+  ]
+}
+

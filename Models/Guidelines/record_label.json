@@ -1,0 +1,99 @@
+﻿{
+  "Classification": "Record Label",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "The particular record label implied by the query.",
+          "Conditions": {
+            "OutputType": "RecordLabelPage",
+            "MatchType": "Exact",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is the record label page matching the query."
+        }
+      ],
+      "Examples": [
+        "[fat possum] – Record label page for 'Fat Possum Records'",
+        "[b’in music] – Record label page for '相信音樂' (B’in Music)",
+        "[glassnote] – Record label page for 'Glassnote Records'",
+        "[dead oceans] – Record label page for 'Dead Oceans'"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Curator's page and content curated or produced by the record label.",
+          "Conditions": {
+            "OutputType": [ "CuratorPage", "Playlist", "Album", "Song", "RadioShow", "ArtistPage" ],
+            "ProducedBy": "IntendedRecordLabel",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is content produced or curated by the record label."
+        }
+      ],
+      "Examples": [
+        "[fat possum] – Curator page for 'Fat Possum Records'",
+        "[dead oceans] – Curator page for 'Dead Oceans'",
+        "[fat possum] – Playlist 'Fat Possum: Album of the Week'",
+        "[drag city] – Playlist 'Drag City For The Rest of Us'",
+        "[mau5trap] – Radio show 'mau5trap presents...'",
+        "[604 records] – Album 'A 604 Records Christmas' by Various Artists",
+        "[604 records] – Song 'Mittens (Robert Orton Mix)' by Carly Rae Jepsen"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Popular content partially satisfying the intent.",
+          "Conditions": {
+            "Popularity": "Popular",
+            "Relevance": "Partial"
+          },
+          "ExplanationTemplate": "- Output partially satisfies the query intent."
+        }
+      ],
+      "Examples": [
+        "[drag city] – Song 'Drag City' by Jan & Dean",
+        "[heavenly sweetness] – EP 'Heavenly Sweetness Loves Calypso Rose'"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Content related but unpopular or poorly satisfies a secondary intent.",
+          "Conditions": {
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "Relevance": "Low"
+          },
+          "ExplanationTemplate": "- Output is an unpopular or poorly relevant content."
+        }
+      ],
+      "Examples": [
+        "[fat possum] – Song 'Fat Possum' by Parry Music",
+        "[dead oceans] – Artist page for 'Dead Oceans' (unpopular artist)"
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Content not related to the record label.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated content."
+        }
+      ],
+      "Examples": [
+        "[fat possum] – Album 'Bluegrass Trash' by Fat Man Squeeze",
+        "[dead oceans] – Playlist 'Dead Can Dance Essentials'"
+      ]
+    }
+  ]
+}
+

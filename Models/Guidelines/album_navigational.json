@@ -1,0 +1,100 @@
+﻿{
+  "Classification": "Album Navigational",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "The particular album implied by the query (EP, Album or 'Single' album with more than one song).",
+          "Conditions": {
+            "OutputType": "Album",
+            "MatchType": "Exact",
+            "AlbumType": [ "EP", "Album", "Single" ],
+            "Popularity": "Any"
+          },
+          "ExplanationTemplate": "- Output is the exact album matching the query."
+        }
+      ],
+      "Examples": [
+        "[beatles box set] – 'Beatles Box Set' album",
+        "[life after death] – Notorious B.I.G.'s album 'Life After Death'",
+        "[444] – the album '4:44' by JAY-Z"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Songs and music videos from the intended album.",
+          "Conditions": {
+            "OutputType": [ "Song", "MusicVideo" ],
+            "MatchType": "FromAlbum",
+            "AlbumMatch": "Exact",
+            "Popularity": "Popular"
+          },
+          "ExplanationTemplate": "- Output is a song/music video from the intended album."
+        }
+      ],
+      "Examples": [
+        "[life after death] – song 'Somebody's Gotta Die' from the album",
+        "[dangerously in love] – music video from the intended album",
+        "[1989] – 'Taylor Swift Essentials' playlist containing songs from '1989'"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Content related to the album.",
+          "Conditions": {
+            "OutputType": [ "ArtistPage", "Playlist", "Album" ],
+            "Relevance": "Related",
+            "Popularity": "Popular",
+            "ContentQuality": "High"
+          },
+          "ExplanationTemplate": "- Output is related content to the intended album."
+        }
+      ],
+      "Examples": [
+        "[celebration album] – artist page for Madonna",
+        "[444] – the artist page for JAY-Z",
+        "[life after death] – '90s Hip-Hop Essentials' playlist by Apple Music"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Content which only poorly satisfies the intent of the album query.",
+          "Conditions": {
+            "OutputType": [ "Song", "Album" ],
+            "MatchType": "Partial",
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "ContentQuality": "Low"
+          },
+          "ExplanationTemplate": "- Output is an unpopular or poorly relevant content."
+        }
+      ],
+      "Examples": [
+        "[hands all over] – song 'Hands All Over You' by Kalin and Myles",
+        "[life after death] – an unpopular album by an artist named 'Life After Death'",
+        "[444] – 'Classic Animated Videos' playlist containing one song from the album"
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Content that is not related to the album or has no perceived relevance.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated to the query."
+        }
+      ],
+      "Examples": [
+        "[beatles box set] – 'Ice Box' (unrelated content)"
+      ]
+    }
+  ]
+}

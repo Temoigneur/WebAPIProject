@@ -1,0 +1,94 @@
+﻿{
+  "Classification": "Lyrics",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "The song matching that lyrics query; intent is very clear.",
+          "Conditions": {
+            "OutputType": "Song",
+            "LyricsMatch": "Exact",
+            "Popularity": "Very Popular",
+            "IntentMatch": true
+          },
+          "ExplanationTemplate": "- Output is the song matching the lyrics query."
+        }
+      ],
+      "Examples": [
+        "[you used to call me on my cell phone] – 'Hotline Bling' by Drake",
+        "[you used to call me on my cell phone drake] – 'Hotline Bling' by Drake",
+        "[every night in my dreams i see you titanic] – 'My Heart Will Go On' by Celine Dion",
+        "[i’m never gonna dance again] – 'Careless Whisper' by George Michael"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Multiple equally popular songs satisfying the query.",
+          "Conditions": {
+            "OutputType": [ "Song", "MusicVideo" ],
+            "LyricsMatch": "Exact",
+            "Popularity": "Popular",
+            "IntentAmbiguous": true
+          },
+          "ExplanationTemplate": "- Output is one of the popular songs matching the lyrics."
+        }
+      ],
+      "Examples": [
+        "[who do you think you are] – 'Jar of Hearts' by Christina Perri",
+        "[who do you think you are] – The song by Spice Girls"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Popular content partially satisfying the intent; related to primary or secondary intents.",
+          "Conditions": {
+            "OutputType": [ "Song", "ArtistPage", "Album", "Playlist" ],
+            "Relevance": "Related",
+            "Popularity": "Popular"
+          },
+          "ExplanationTemplate": "- Output is related content to the song implied by the lyrics."
+        }
+      ],
+      "Examples": [
+        "[i’m never gonna dance again] – 'Careless Whisper' by Seether (a popular cover)",
+        "[you used to call me on my cell phone] – Artist page for Drake"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Content that poorly satisfies a secondary intent; unpopular songs containing the lyrics.",
+          "Conditions": {
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "LyricsMatch": "Exact",
+            "Relevance": "Low"
+          },
+          "ExplanationTemplate": "- Output is an unpopular song containing the lyrics."
+        }
+      ],
+      "Examples": [
+        "[i lean not on my own understanding] – 'Nothing I Hold Onto' by Tracy Nitschke"
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Content that does not satisfy any of the above conditions.",
+          "Conditions": {
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated to the query."
+        }
+      ],
+      "Examples": []
+    }
+  ]
+}
+

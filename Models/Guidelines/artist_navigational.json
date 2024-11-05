@@ -1,0 +1,121 @@
+﻿{
+  "Classification": "Artist Navigational",
+  "RatingLevels": [
+    {
+      "RatingCategory": "Perfect",
+      "Criteria": [
+        {
+          "Description": "A piece of content that clearly satisfies the intent of the query with clear intent.",
+          "Conditions": {
+            "OutputType": "ArtistPage",
+            "MatchType": "Exact",
+            "Popularity": "Any"
+          },
+          "ExplanationTemplate": "- Output is the artist page for the band/musician/composer."
+        }
+      ],
+      "Examples": [
+        "[lady gaga] – the artist page for Lady Gaga on Apple Music",
+        "[bruno mars] – the artist page for Bruno Mars",
+        "[bealtes] – the artist page for The Beatles (misspelled query)",
+        "[billie eilish] – the artist page for Billie Eilish",
+        "[the artist from the Super Bowl half time show 2023] – artist page for Rihanna"
+      ]
+    },
+    {
+      "RatingCategory": "Excellent",
+      "Criteria": [
+        {
+          "Description": "Content by the primary intent artist in different music containers.",
+          "Conditions": {
+            "OutputType": [ "Song", "Album", "MusicVideo", "Playlist", "RadioShow" ],
+            "ArtistMatch": "Primary",
+            "Source": [ "Official", "Feature" ],
+            "Popularity": "Any"
+          },
+          "ExplanationTemplate": "- Output is content by the intended artist."
+        },
+        {
+          "Description": "Playlists featuring only the intended artist.",
+          "Conditions": {
+            "OutputType": "Playlist",
+            "ArtistMatch": "Primary",
+            "PlaylistType": [ "Essentials", "Deep Cuts", "Next Steps" ],
+            "Popularity": "Any"
+          },
+          "ExplanationTemplate": "- Output is a high-quality playlist featuring only the intended artist."
+        }
+      ],
+      "Examples": [
+        "[lady gaga] – Lady Gaga's album 'The Fame Monster'",
+        "[sean paul] – song 'Baby Boy (feat. Sean Paul)' by Beyoncé",
+        "[idina menzel] – song 'Let It Go' from an official soundtrack album",
+        "[ed sheeran] – song 'Perfect' from the artist's official album '÷ (Deluxe)'",
+        "[taylor swift] – playlist by Apple Music 'Taylor Swift Essentials'",
+        "[Doja Cat] – song 'I Like You (A Happier Song) [feat. Doja Cat]' by Post Malone"
+      ]
+    },
+    {
+      "RatingCategory": "Good",
+      "Criteria": [
+        {
+          "Description": "Content which only partially satisfies the intent of the artist query and is related to the artist.",
+          "Conditions": {
+            "OutputType": [ "Song", "Album", "Playlist", "ArtistPage" ],
+            "ArtistMatch": "Related",
+            "Popularity": "Any",
+            "ContentQuality": "High"
+          },
+          "ExplanationTemplate": "- Output is related content that partially satisfies the query."
+        }
+      ],
+      "Examples": [
+        "[lady gaga] – A playlist in the genre of pop: '10s Hits Essentials'",
+        "[ed sheeran] – song 'Perfect' by Ed Sheeran from a compilation album",
+        "[taylor swift] – 'Beats 1 Interview with Zane Lowe' (Artist Uploaded Content)",
+        "[mozart] – 'The 50 Greatest Pieces of Classical Music' (Various Artists album)"
+      ]
+    },
+    {
+      "RatingCategory": "Acceptable",
+      "Criteria": [
+        {
+          "Description": "Content that only poorly satisfies the intent of the artist query.",
+          "Conditions": {
+            "OutputType": [ "Song", "Album", "Playlist", "ArtistPage" ],
+            "ArtistMatch": "Secondary",
+            "Popularity": [ "Unpopular", "Unknown" ],
+            "ContentQuality": "Low"
+          },
+          "ExplanationTemplate": "- Output is poorly relevant content or by a secondary artist."
+        }
+      ],
+      "Examples": [
+        "[BTS] – song 'Daydream' by J-Hope, one of the BTS members",
+        "[notorious big] – a playlist 'Hip-Hop/R&B Hits: 1997'",
+        "[jlo] – the artist page for Pitbull",
+        "[mozart] – artist 'Mozart La Para' (unrelated artist)"
+      ]
+    },
+    {
+      "RatingCategory": "Unacceptable",
+      "Criteria": [
+        {
+          "Description": "Content that is not related to the artist and has no perceived relevance.",
+          "Conditions": {
+            "OutputType": [ "Song", "Album", "Playlist", "ArtistPage" ],
+            "ArtistMatch": "None",
+            "Relevance": "None"
+          },
+          "ExplanationTemplate": "- Output is unrelated to the query and misleading."
+        }
+      ],
+      "Examples": [
+        "[lady gaga] – 'Lady Saw' (unrelated artist)",
+        "[the church] – an album by Eric Church",
+        "[100 preguntas] – song by Yowell misleading about authorship"
+      ]
+    }
+  ]
+}
+
